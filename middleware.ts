@@ -8,7 +8,14 @@ const intlMiddileware = createMiddleware({
 
 export default authMiddleware({
 	beforeAuth: req => intlMiddileware(req),
-	publicRoutes: ['/:lng'],
+	publicRoutes: [
+		'/:lng',
+		'/:lng/courses',
+		'/:lng/courses/:slug',
+		'/:lng/blogs',
+		'/:lng/blogs/:slug',
+		'/:lng/contact',
+	],
 })
 
 export const config = {
