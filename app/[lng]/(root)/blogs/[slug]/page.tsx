@@ -54,7 +54,7 @@ async function Page({ params }: { params: { slug: string } }) {
 						<ShareBtns />
 					</div>
 				</div>
-				<div className='prose dark:prose-invert max-w-none flex-1'>
+				<div className='prose max-w-none flex-1 dark:prose-invert'>
 					{parse(blog.content.html)}
 				</div>
 			</div>
