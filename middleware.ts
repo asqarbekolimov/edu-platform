@@ -1,13 +1,13 @@
 import { authMiddleware } from '@clerk/nextjs'
 import createMiddleware from 'next-intl/middleware'
 
-const intlMiddileware = createMiddleware({
+const intlMiddleware = createMiddleware({
 	locales: ['en', 'ru', 'uz', 'tr'],
 	defaultLocale: 'en',
 })
 
 export default authMiddleware({
-	beforeAuth: req => intlMiddileware(req),
+	beforeAuth: req => intlMiddleware(req),
 	publicRoutes: [
 		'/:lng',
 		'/:lng/courses',
@@ -20,5 +20,5 @@ export default authMiddleware({
 })
 
 export const config = {
-	matcher: ['/((?!.+.[w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
+	matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
 }
