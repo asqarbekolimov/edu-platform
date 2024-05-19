@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
 import useToggleEdit from '@/hooks/use-toggle-edit'
-import { courseFiledsSchema } from '@/lib/validation'
+import { courseFieldsSchema } from '@/lib/validation'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Edit2, X } from 'lucide-react'
 import { usePathname } from 'next/navigation'
@@ -73,15 +73,15 @@ function Forms({ course, onToggle }: FormsProps) {
 
 	const pathname = usePathname()
 
-	const form = useForm<z.infer<typeof courseFiledsSchema>>({
-		resolver: zodResolver(courseFiledsSchema),
+	const form = useForm<z.infer<typeof courseFieldsSchema>>({
+		resolver: zodResolver(courseFieldsSchema),
 		defaultValues: {
 			title: course.title,
 			slug: course.slug,
 		},
 	})
 
-	const onSubmit = (values: z.infer<typeof courseFiledsSchema>) => {
+	const onSubmit = (values: z.infer<typeof courseFieldsSchema>) => {
 		setIsLoading(true)
 		const promise = updateCourse(course._id, values, pathname)
 			.then(() => onToggle())
