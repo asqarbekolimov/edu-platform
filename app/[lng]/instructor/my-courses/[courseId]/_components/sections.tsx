@@ -69,7 +69,6 @@ function Sections({ course, sections }: Props) {
 		}))
 
 		onReorder(bulkUpdatedData)
-		console.log(bulkUpdatedData)
 	}
 
 	return (
