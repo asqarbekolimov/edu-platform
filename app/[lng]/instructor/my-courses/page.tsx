@@ -2,10 +2,10 @@ import { getCourses } from '@/actions/course.action'
 import Header from '../_components/header'
 import InstructorCourseCard from '@/components/cards/instructor-course.card'
 import { auth } from '@clerk/nextjs'
-import { SearchParams } from '@/app.types'
+import { SearchParamsProps } from '@/app.types'
 import Pagination from '@/components/shared/pagination'
 
-async function Page({ searchParams }: SearchParams) {
+async function Page({ searchParams }: SearchParamsProps) {
 	const { userId } = auth()
 	const page = searchParams.page ? +searchParams.page : 1
 	const result = await getCourses({ clerkId: userId!, page })
