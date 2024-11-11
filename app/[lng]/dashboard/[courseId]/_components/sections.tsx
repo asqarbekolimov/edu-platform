@@ -1,6 +1,7 @@
 "use client";
 import { completeLesson, uncompleteLesson } from "@/actions/lesson.action";
 import { ILesson, ISection } from "@/app.types";
+import SectionLoading from "@/components/shared/section-loading";
 import {
   Accordion,
   AccordionContent,
@@ -26,6 +27,7 @@ interface Props {
   sections: ISection[];
 }
 function Sections({ sections }: Props) {
+  const [mounted, setMounted] = useState(false);
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -47,18 +49,31 @@ function Sections({ sections }: Props) {
     router.push(`${pathname}${query}`);
   };
 
-  return (
+  useEffect(() => {
+    if (sectionId) {
+      setMounted(true);
+    }
+  }, [sectionId]);
+
+  return mounted ? (
     <Accordion
       type="single"
       collapsible
       className="mt-1"
       defaultValue={sectionId!}
+      value={sectionId!}
       onValueChange={onSelect}
     >
       {sections.map((section) => (
         <SectionList key={section._id} section={section} />
       ))}
     </Accordion>
+  ) : (
+    <div className="mt-4 flex flex-col space-y-2">
+      {Array.from({ length: sections.length }).map((_, i) => (
+        <SectionLoading key={i} />
+      ))}
+    </div>
   );
 }
 
