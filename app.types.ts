@@ -78,3 +78,9 @@ export interface IReview {
   course: ICourse;
   isFlag: boolean;
 }
+
+export interface GetReviewParams {
+  clerkId: string;
+  page?: number;
+  pageSize?: number;
+}

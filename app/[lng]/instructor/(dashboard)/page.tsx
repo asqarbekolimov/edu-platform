@@ -1,62 +1,76 @@
-import React from 'react'
-import Header from '../_components/header'
-import StatisticsCard from '@/components/cards/statistics.card'
-import { MonitorPlay } from 'lucide-react'
-import { PiStudent } from 'react-icons/pi'
-import { GrMoney } from 'react-icons/gr'
-import ReviewCard from '@/components/cards/review.card'
-import { getCourses } from '@/actions/course.action'
-import { auth } from '@clerk/nextjs'
-import InstructorCourseCard from '@/components/cards/instructor-course.card'
+import React from "react";
+import Header from "../_components/header";
+import StatisticsCard from "@/components/cards/statistics.card";
+import { MessageSquare, MonitorPlay } from "lucide-react";
+import { PiStudent } from "react-icons/pi";
+import { GrMoney } from "react-icons/gr";
+import ReviewCard from "@/components/cards/review.card";
+import { getCourses } from "@/actions/course.action";
+import { auth } from "@clerk/nextjs";
+import InstructorCourseCard from "@/components/cards/instructor-course.card";
+import { formatAndDivideNumber } from "@/lib/utils";
+import { getReviews } from "@/actions/review.action";
+import { IReview } from "@/app.types";
 
 async function Page() {
-	const { userId } = auth()
-	const result = await getCourses({ clerkId: userId! })
-	return (
-		<>
-			<Header title='Dashboard' description='Wellcome to your dashboard' />
-			<div className='mt-4 grid grid-cols-3 gap-4'>
-				<StatisticsCard
-					label='Total courses'
-					value={result.totalCourses.toString()}
-					Icon={MonitorPlay}
-				/>
-				<StatisticsCard
-					label='Total students'
-					value='11.000'
-					Icon={PiStudent}
-				/>
-				<StatisticsCard label='Total Sales' value='$190.00' Icon={GrMoney} />
-			</div>
+  const { userId } = auth();
+  const result = await getCourses({ clerkId: userId! });
 
-			<Header
-				title='Latest courses'
-				description='Here are your latest courses'
-			/>
+  const { reviews, totalReviews } = await getReviews({ clerkId: userId! });
 
-			<div className='mt-4 grid grid-cols-3 gap-4'>
-				{result.courses
-					.map(course => (
-						<InstructorCourseCard key={course.title} course={course} />
-					))
-					.slice(0, 3)}
-			</div>
+  return (
+    <>
+      <Header title="Dashboard" description="Wellcome to your dashboard" />
+      <div className="mt-4 grid grid-cols-4 gap-4">
+        <StatisticsCard
+          label="Total courses"
+          value={result.totalCourses.toString()}
+          Icon={MonitorPlay}
+        />
+        <StatisticsCard
+          label="Total students"
+          value={formatAndDivideNumber(result.totalStudents + 1500000)}
+          Icon={PiStudent}
+        />
+        <StatisticsCard
+          label="Total reviews"
+          value={formatAndDivideNumber(totalReviews)}
+          Icon={MessageSquare}
+        />
+        <StatisticsCard
+          label="Total Sales"
+          value={result.totalEarnings.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+          })}
+          Icon={GrMoney}
+        />
+      </div>
 
-			<Header title='Reviews' description='Here are your latest reviews' />
+      <Header
+        title="Latest courses"
+        description="Here are your latest courses"
+      />
 
-			<div className='mt-4 grid grid-cols-3 gap-4'>
-				<div className='rounded-md bg-background px-4 pb-4'>
-					<ReviewCard />
-				</div>
-				<div className='rounded-md bg-background px-4 pb-4'>
-					<ReviewCard />
-				</div>
-				<div className='rounded-md bg-background px-4 pb-4'>
-					<ReviewCard />
-				</div>
-			</div>
-		</>
-	)
+      <div className="mt-4 grid grid-cols-3 gap-4">
+        {result.courses
+          .map((course) => (
+            <InstructorCourseCard key={course.title} course={course} />
+          ))
+          .slice(0, 3)}
+      </div>
+
+      <Header title="Reviews" description="Here are your latest reviews" />
+
+      <div className="mt-4 grid grid-cols-3 gap-4">
+        {reviews.map((review: IReview) => (
+          <div className="rounded-md bg-background px-4 pb-4" key={review._id}>
+            <ReviewCard review={JSON.parse(JSON.stringify(review))} />
+          </div>
+        ))}
+      </div>
+    </>
+  );
 }
 
-export default Page
+export default Page;
