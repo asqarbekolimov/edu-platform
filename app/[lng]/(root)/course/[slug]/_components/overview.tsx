@@ -19,9 +19,11 @@ import SectionList from "./section-list";
 import SectionLoading from "@/components/shared/section-loading";
 import { getCourseReviews } from "@/actions/review.action";
 import AllReviews from "./all-reviews";
+import NoResult from "@/components/shared/no-result";
+import ReviewLoading from "@/components/shared/review-loading";
 
 function Overview(course: ICourse) {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [sections, setSections] = useState<ISection[]>([]);
   const [reviews, setReviews] = useState<IReview[]>([]);
 
@@ -41,7 +43,9 @@ function Overview(course: ICourse) {
         setIsLoading(false);
       }
     };
+
     getData();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -89,20 +93,14 @@ function Overview(course: ICourse) {
             <p className="font-space-grotesk text-xl font-bold">
               {t("courseDuration")}
             </p>
-            <div className="flex gap-1 text-2xl font-medium">
-              <span>
-                {course.totalDuration.toString().split(".")[0]} {t("hours")}
-              </span>
-              {""}
-              <span>
-                {course.totalDuration.toString().split(".")[1]} {t("minutes")}
-              </span>
+            <div className="text-2xl font-medium">
+              {course.totalDuration.split(".")[0]} {t("hours")}{" "}
+              {course.totalDuration.split(".")[1]} {t("minutes")}
             </div>
           </div>
         </div>
 
         <Separator className="my-3" />
-
         {isLoading ? (
           <div className="mt-4 flex flex-col gap-1">
             {Array.from({ length: course.totalSections }).map((_, i) => (
@@ -120,7 +118,7 @@ function Overview(course: ICourse) {
 
       <div className="mt-8 rounded-md bg-secondary p-4 lg:p-6">
         <h2 className="font-space-grotesk text-3xl font-bold">
-          {t("courseForWhom")}
+          {t("requirements")}
         </h2>
 
         <div className="mt-2">
@@ -133,7 +131,9 @@ function Overview(course: ICourse) {
         </div>
       </div>
 
-      {reviews.length ? (
+      {isLoading ? (
+        <ReviewLoading />
+      ) : reviews.length ? (
         <div className="mt-8 flex flex-col pb-20">
           <div className="mt-6 flex items-center gap-1 font-space-grotesk text-xl">
             <Star className="fill-[#DD6B20] text-[#DD6B20]" />
@@ -142,9 +142,8 @@ function Overview(course: ICourse) {
               <span className="font-bold">{course.rating}</span>
             </div>
             <Dot />
-
             <div className="font-medium">
-              <span className="font-bold">{course.reviewCount} </span>
+              <span className="font-bold">{course.reviewCount}</span>
               {t("review")}
             </div>
           </div>
@@ -154,9 +153,15 @@ function Overview(course: ICourse) {
               <ReviewCard key={review._id} review={review} />
             ))}
           </div>
+
           {course.reviewCount > 6 && <AllReviews {...course} />}
         </div>
-      ) : null}
+      ) : (
+        <NoResult
+          title={t("noReviews")}
+          description={t("noReviewsDescription")}
+        />
+      )}
     </>
   );
 }
