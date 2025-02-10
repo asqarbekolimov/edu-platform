@@ -1,6 +1,6 @@
 import { ChildProps } from "@/types";
 import React from "react";
-import Sidebar from "../_components/sidebar";
+import Sidebar from "./_components/sidebar";
 
 function Layout({ children }: ChildProps) {
   return (

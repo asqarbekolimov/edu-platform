@@ -12,11 +12,13 @@ import {
 } from "lucide-react";
 import { GrCertificate } from "react-icons/gr";
 import { BiCategory } from "react-icons/bi";
-import { useState } from "react";
+import { use, useState } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/hooks/use-cart";
 import Link from "next/link";
+import { toast } from "sonner";
+import { addWishlistCourse } from "@/actions/course.action";
 
 interface Props {
   course: ICourse;
@@ -37,6 +39,20 @@ function Description({ course, isPurchase }: Props) {
     router.push(`/shopping/cart`);
   };
 
+  const onAdd = () => {
+    if (!userId) return toast.error(t("loginFirst"));
+    setIsLoading(true);
+
+    const promise = addWishlistCourse(course._id, userId).finally(() => {
+      setIsLoading(false);
+    });
+
+    toast.promise(promise, {
+      loading: t("loading"),
+      success: t("successfully"),
+      error: `${t("alreadyAdded")} Wishlistga`,
+    });
+  };
   return (
     <div className="rounded-md border bg-secondary/50 p-4 shadow-lg dark:shadow-white/20 lg:sticky lg:top-24 lg:p-6">
       <div className="flex items-center justify-between font-space-grotesk">
@@ -74,6 +90,7 @@ function Description({ course, isPurchase }: Props) {
         className="relative mt-2 w-full font-bold"
         variant={"outline"}
         disabled={isLoading}
+        onClick={onAdd}
       >
         {t("addWishlist")}
       </Button>
