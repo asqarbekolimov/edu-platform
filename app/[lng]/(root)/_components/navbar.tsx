@@ -45,7 +45,7 @@ function Navbar() {
 
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-2 md:border-r md:pr-3">
-            <div className="hidden md:flex gap-1">
+            <div className="hidden gap-1 md:flex">
               <GlobalSearch />
               <LanguageDropdown />
               <Button

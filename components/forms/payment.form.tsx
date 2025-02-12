@@ -26,7 +26,7 @@ import { ArrowRight } from "lucide-react";
 
 interface Props {
   onHandler: (
-    values: z.infer<typeof addressSchema>
+    values: z.infer<typeof addressSchema>,
   ) => Promise<null | undefined>;
   isProfile?: boolean;
 }
@@ -61,13 +61,13 @@ function PaymentForm({ onHandler, isProfile }: Props) {
 
   const onSubmit = async (values: z.infer<typeof addressSchema>) => {
     setLoading(true);
-    onHandler(values);
+    onHandler(values).finally(() => setLoading(false));
   };
 
   return (
     <>
       <div className="mt-4 flex gap-2">
-        <div className="w-[60%] rounded-md border bg-secondary px-2 py-3">
+        <div className="w-3/5 rounded-md border bg-secondary px-2 py-3">
           <CardNumberElement
             options={{
               style: cardStyles,
@@ -77,11 +77,11 @@ function PaymentForm({ onHandler, isProfile }: Props) {
           />
         </div>
 
-        <div className="w-[20%] rounded-md border bg-secondary px-2 py-3">
+        <div className="w-1/5 rounded-md border bg-secondary px-2 py-3">
           <CardExpiryElement options={{ style: cardStyles }} />
         </div>
 
-        <div className="w-[20%] rounded-md border bg-secondary px-2 py-3">
+        <div className="w-1/5 rounded-md border bg-secondary px-2 py-3">
           <CardCvcElement
             options={{
               style: cardStyles,

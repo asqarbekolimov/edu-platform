@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { GrCertificate } from "react-icons/gr";
 import { BiCategory } from "react-icons/bi";
-import { use, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/hooks/use-cart";
