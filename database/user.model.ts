@@ -6,7 +6,6 @@ const UserSchema = new Schema(
     clerkId: String,
     email: String,
     picture: String,
-    role: String,
     bio: String,
     phone: String,
     job: String,
@@ -15,11 +14,14 @@ const UserSchema = new Schema(
     github: String,
     youtube: String,
     customerId: String,
+    role: { type: String, default: "user" },
+    isAdmin: { type: Boolean, default: false },
+    approvedInstructor: { type: Boolean, default: false },
     favouriteCourses: [{ type: Schema.Types.ObjectId, ref: "Course" }],
     archiveCourses: [{ type: Schema.Types.ObjectId, ref: "Course" }],
     wishlistCourses: [{ type: Schema.Types.ObjectId, ref: "Course" }],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const User = models.User || model("User", UserSchema);

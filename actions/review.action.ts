@@ -6,11 +6,12 @@ import Review from "@/database/review.action";
 import User from "@/database/user.model";
 import { connectToDatabase } from "@/lib/mongoose";
 import { revalidatePath } from "next/cache";
+import { GetPaginationParams } from "./type";
 
 export const createReview = async (
   data: Partial<IReview>,
   clerkId: string,
-  course: string
+  course: string,
 ) => {
   try {
     await connectToDatabase();
@@ -73,7 +74,7 @@ export const getReviews = async (params: GetReviewParams) => {
 export const setFlag = async (
   reviewId: string,
   isFlag: boolean,
-  path: string
+  path: string,
 ) => {
   try {
     await connectToDatabase();
@@ -130,5 +131,28 @@ export const getReviewsPercentage = async (id: string) => {
     return percentages;
   } catch (error) {
     throw new Error("Error getting reviews percentage");
+  }
+};
+
+export const getAdminReviews = async (params: GetPaginationParams) => {
+  try {
+    await connectToDatabase();
+    const { page = 1, pageSize = 3 } = params;
+
+    const skipAmount = (page - 1) * pageSize;
+
+    const reviews = await Review.find()
+      .sort({ createdAt: -1 })
+      .skip(skipAmount)
+      .limit(pageSize)
+      .populate({ path: "user", select: "fullName picture", model: User })
+      .populate({ path: "course", select: "title", model: Course });
+
+    const totalReviews = await Review.countDocuments();
+    const isNext = totalReviews > skipAmount + reviews.length;
+
+    return { reviews, isNext, totalReviews };
+  } catch (error) {
+    throw new Error("Error getting admin reviews");
   }
 };

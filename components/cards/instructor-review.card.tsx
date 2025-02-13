@@ -17,16 +17,17 @@ import { FaCheck, FaTimes } from "react-icons/fa";
 interface Props {
   review: IReview;
   isProfile?: boolean;
+  isAdmin?: boolean;
 }
 
-function InstructorReviewCard({ review, isProfile }: Props) {
+function InstructorReviewCard({ review, isProfile, isAdmin }: Props) {
   const [isLoading, setIsLoading] = useState(false);
   const pathname = usePathname();
 
   const handleFlag = async () => {
     setIsLoading(true);
     const promise = setFlag(review._id, !review.isFlag, pathname).finally(() =>
-      setIsLoading(false)
+      setIsLoading(false),
     );
     toast.promise(promise, {
       loading: "Flagging review...",
@@ -35,7 +36,12 @@ function InstructorReviewCard({ review, isProfile }: Props) {
     });
   };
   return (
-    <div className="relative flex gap-4 border-b pb-4">
+    <div
+      className={cn(
+        "relative flex gap-4 border-b pb-4",
+        isAdmin && "rounded-md bg-background p-2",
+      )}
+    >
       {isLoading && <FillLoading />}
       <div className="flex-1">
         <div className="flex gap-3">
@@ -79,7 +85,7 @@ function InstructorReviewCard({ review, isProfile }: Props) {
           <Flag
             className={cn(
               "text-muted-foreground",
-              review.isFlag && "fill-white"
+              review.isFlag && "fill-white",
             )}
           />
         </Button>

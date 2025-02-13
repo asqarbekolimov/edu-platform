@@ -29,7 +29,7 @@ async function Page() {
         />
         <StatisticsCard
           label="Total students"
-          value={formatAndDivideNumber(result.totalStudents + 1500000)}
+          value={formatAndDivideNumber(result.totalStudents)}
           Icon={PiStudent}
         />
         <StatisticsCard
