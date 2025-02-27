@@ -88,3 +88,14 @@ export const getAdminInstructors = async (params: GetPaginationParams) => {
     throw new Error("Error getting instructors");
   }
 };
+
+export const getInstructors = async () => {
+  try {
+    await connectToDatabase();
+    return await User.find({ approvedInstructor: true }).select(
+      "role email job youtube github website clerkId isAdmin",
+    );
+  } catch (error) {
+    throw new Error("Error getting instructors");
+  }
+};
