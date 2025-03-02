@@ -52,12 +52,12 @@ function UserBox() {
         <DropdownMenuSeparator />
         <Link href={"/admin"}>
           <DropdownMenuItem className="w-full cursor-pointer text-muted-foreground">
-            Admin
+            {t("admin")}
           </DropdownMenuItem>
         </Link>
         <Link href={"/instructor"}>
           <DropdownMenuItem className="w-full cursor-pointer text-muted-foreground">
-            Instructor
+            {t("instructor")}
           </DropdownMenuItem>
         </Link>
         <Link href={"/profile"}>
