@@ -1,6 +1,7 @@
 "use client";
 
 import { purchaseCourse } from "@/actions/course.action";
+import { sendNotification } from "@/actions/notification.action";
 import { payment } from "@/actions/payment.action";
 import { ICard } from "@/app.types";
 import PaymentForm from "@/components/forms/payment.form";
@@ -102,7 +103,7 @@ function Checkout({ cards, coupon }: Props) {
       const clientSecret = await payment(price, userId!, paymentMethod);
 
       const { error, paymentIntent } = await stripe.confirmCardPayment(
-        clientSecret!
+        clientSecret!,
       );
 
       if (error) {
@@ -110,8 +111,13 @@ function Checkout({ cards, coupon }: Props) {
         setError(`${t("paymentError")}: ${error.message}`);
       } else {
         for (const course of carts) {
-          purchaseCourse(course._id, userId!);
+          await purchaseCourse(course._id, userId!);
+          await sendNotification(
+            course.instructor.clerkId,
+            "messageCourseSold",
+          );
         }
+        await sendNotification(userId!, "messageCoursePurchased");
         router.push(`/shopping/success?pi=${paymentIntent.id}`);
         setTimeout(clearCart, 5000);
       }

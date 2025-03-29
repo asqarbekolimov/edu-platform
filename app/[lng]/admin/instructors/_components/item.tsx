@@ -1,4 +1,5 @@
 "use client";
+import { sendNotification } from "@/actions/notification.action";
 import { updateUser } from "@/actions/user.action";
 import { IUser } from "@/app.types";
 import { Button } from "@/components/ui/button";
@@ -28,11 +29,18 @@ const Item = ({ item }: Props) => {
     const isConfirm = confirm(`Are you sure you want to ${msg} this user?`);
 
     if (isConfirm) {
-      const promise = updateUser({
+      const upd = updateUser({
         clerkId: item.clerkId,
         updatedData: { role: item.role === "user" ? "instructor" : "user" },
         path: pathname,
       });
+
+      const not = sendNotification(
+        item.clerkId,
+        `messageRoleChanged ${item.role === "user" ? "instructor" : "user"}`,
+      );
+
+      const promise = Promise.all([upd, not]);
 
       toast.promise(promise, {
         loading: "Loading...",
@@ -46,11 +54,18 @@ const Item = ({ item }: Props) => {
     const isConfirm = confirm(`Are you sure you want to user an admin?`);
 
     if (isConfirm) {
-      const promise = updateUser({
+      const upd = updateUser({
         clerkId: item.clerkId,
         updatedData: { isAdmin: true },
         path: pathname,
       });
+
+      const not = sendNotification(
+        item.clerkId,
+        item.isAdmin ? "messageYoureNotAdmin" : "messageYoureAdmin",
+      );
+
+      const promise = Promise.all([upd, not]);
 
       toast.promise(promise, {
         loading: "Loading...",
@@ -66,11 +81,14 @@ const Item = ({ item }: Props) => {
     );
 
     if (isConfirm) {
-      const promise = updateUser({
+      const upd = updateUser({
         clerkId: item.clerkId,
         updatedData: { approvedInstructor: false, role: "user" },
         path: pathname,
       });
+
+      const not = sendNotification(item.clerkId, "messageDeletedInstructor");
+      const promise = Promise.all([upd, not]);
 
       toast.promise(promise, {
         loading: "Loading...",
@@ -79,7 +97,6 @@ const Item = ({ item }: Props) => {
       });
     }
   };
-  console.log(item);
 
   return (
     <TableRow>
@@ -125,7 +142,9 @@ const Item = ({ item }: Props) => {
             <DropdownMenuItem onClick={onRoleChange}>
               {item.role === "instructor" ? "Disapprove" : "Approve"}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={onAdmin}>Admin</DropdownMenuItem>
+            <DropdownMenuItem onClick={onAdmin}>
+              {item.isAdmin ? "Remove Admin" : "Make Admin"}
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={onDelete}>Delete</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
