@@ -83,7 +83,7 @@ export const formUrlQuery = ({
         : window.location.pathname,
       query: currentUrl,
     },
-    { skipNull: true }
+    { skipNull: true },
   );
 };
 
@@ -106,7 +106,7 @@ export const removeKeysFromQuery = ({
       url: window.location.pathname,
       query: currentUrl,
     },
-    { skipNull: true }
+    { skipNull: true },
   );
 };
 

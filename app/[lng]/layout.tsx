@@ -26,8 +26,26 @@ export async function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: "Startup Praktikum - Next.js",
-  description: "Startup Praktikum's Next.js project",
+  metadataBase: new URL("https://startup.asqarbekdev.uz"),
+  title: "Edu praktikum | Dasturlash kurslari",
+  description:
+    "Edu Praktikum Next.js dasturlash kurslari, amaliyotlar, startup loyihalar va asosiysi sifatli ta'limdir.",
+  authors: [{ name: "Asqarbek Olimov", url: "https://startup.asqarbekdev.uz" }],
+  icons: { icon: "/logo.svg" },
+  openGraph: {
+    title: "Edu praktikum | Dasturlash kurslari",
+    description:
+      "Edu Praktikum Next.js dasturlash kurslari, amaliyotlar, startup loyihalar va asosiysi sifatli ta'limdir.",
+    type: "website",
+    url: "https://startup.asqarbekdev.uz",
+    locale: "uz_UZ",
+    images: "https://media.graphassets.com/f4jkBWQ6SVaKwySKRNQT",
+    countryName: "Uzbekistan",
+    siteName: "Edu",
+    emails: "info@asqarbekdev.uz",
+  },
+  keywords:
+    "Praktikum, Praktikum edu, NextJS, NextJS to'liq kurs, NextJS kurs, NextJS dasturlash, Startup, Startup loyiha",
 };
 
 interface Props extends ChildProps {

@@ -31,6 +31,7 @@ function Notification() {
       variant={count === 0 ? "ghost" : "secondary"}
       asChild
       className="relative"
+      aria-label="Notification"
     >
       <Link href="/profile/notifications">
         <Bell />

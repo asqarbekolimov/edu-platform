@@ -55,8 +55,9 @@ function Navbar() {
                 variant={cartsLength() ? "secondary" : "ghost"}
                 asChild
                 className="relative"
+                aria-label="Shopping Cart"
               >
-                <Link href="/shopping/cart">
+                <Link href="/shopping/cart" aria-label="Shopping Cart">
                   <ShoppingCart />
                   {cartsLength() ? (
                     <div className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-destructive">
