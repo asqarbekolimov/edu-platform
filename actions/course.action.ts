@@ -1,6 +1,6 @@
 "use server";
 
-import Course from "@/database/course.model";
+import Course, { CourseSchema } from "@/database/course.model";
 import { connectToDatabase } from "@/lib/mongoose";
 import {
   GetAllCoursesParams,
@@ -15,7 +15,7 @@ import { cache } from "react";
 import Section from "@/database/section.model";
 import Lesson from "@/database/lesson.model";
 import { calculateTotalDuration } from "@/lib/utils";
-import { FilterQuery } from "mongoose";
+import type { InferSchemaType, QueryFilter } from "mongoose";
 import Purchase from "@/database/purchase.model";
 import UserProgress from "@/database/user-progress.model";
 import Review from "@/database/review.action";
@@ -194,7 +194,7 @@ export const getAllCourses = async (params: GetAllCoursesParams) => {
 
     const skipAmount = (page - 1) * pageSize;
 
-    const query: FilterQuery<typeof Course> = {};
+    const query: QueryFilter<InferSchemaType<typeof CourseSchema>> = {};
 
     if (searchQuery) {
       query.$or = [{ title: { $regex: new RegExp(searchQuery, "i") } }];
